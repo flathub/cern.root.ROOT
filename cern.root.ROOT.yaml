@@ -1,6 +1,6 @@
 app-id: cern.root.ROOT
 runtime: org.freedesktop.Sdk
-runtime-version: "25.08"
+runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 command: root
 rename-desktop-file: root.desktop
@@ -26,11 +26,45 @@ modules:
     sources:
       - type: git
         url: https://github.com/xrootd/xrootd.git
-        commit: 8486cecd6450eb8695c579bfe03f3d2c68ab44cf
-        tag: v6.0.0
+        commit: 1422d10ca730130d19209f36e81cd75f0e03abe6
+        tag: v6.2.2
+  - name: json #For C++ 
+    buildsystem: cmake-ninja
+    builddir: true
+    sources:
+      - type: git
+        url: https://github.com/nlohmann/json.git
+        tag: v3.12.0
+        commit: 55f93686c01528224f448c19128836e7df245f72
+  - name: cfitsio
+    buildsystem: autotools
+    cleanup:
+      - "/include"
+      - "/lib/*.a"
+      - "/lib/*.la"
+      - "/lib/pkgconfig"
+    sources:
+      - type: git
+        url: https://github.com/heasarc/cfitsio.git
+        tag: cfitsio-4.8.0
+        commit: 5961dc87aafd12d8a19ff4859f929c534f6f9300
+  - name: glu 
+    buildsystem: meson
+    builddir: true
+    sources:
+      - type: archive
+        url: https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz
+        sha256: bd43fe12f374b1192eb15fe20e45ff456b9bc26ab57f0eee919f96ca0f8a330f
   - name: root
     buildsystem: cmake-ninja
     builddir: true
+    config-opts:
+      - -Dbuiltin_civetweb=ON
+      - -Dbuiltin_gl2ps=OFF
+      - -Dbuiltin_tbb=On
+      - -Dopengl=OFF
+      - -Droot7=OFF
+      - -Dvdt=OFF
     post-install:
       - install -Dm644 ../icons/Root6Icon.png /app/share/icons/hicolor/128x128/apps/Root6Icon.png
       - install -Dm644 ../cern.root.ROOT.appdata.xml /app/share/appdata/cern.root.ROOT.appdata.xml
@@ -40,7 +74,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/root-project/root.git
-        tag: v6-36-12
-        commit: b93ac95e16faf1deaaac040bc81b27122cf1d8ba
+        tag: v6-42-00
+        commit: ee60383227ba1b4eae87494b483c1c274c06b204
       - type: file
         path: cern.root.ROOT.appdata.xml
