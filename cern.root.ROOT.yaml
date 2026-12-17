@@ -28,6 +28,43 @@ modules:
         url: https://github.com/xrootd/xrootd.git
         commit: 1422d10ca730130d19209f36e81cd75f0e03abe6
         tag: v6.2.2
+  - name: vtd
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    sources:
+      - type: git
+        url: https://github.com/dpiparo/vdt.git
+        tag: v0.4.6
+        commit: fc894d2ac53426bd8cac14f1e685e1ce8630ffff
+  - name: json #For C++ 
+    buildsystem: cmake-ninja
+    builddir: true
+    sources:
+      - type: git
+        url: https://github.com/nlohmann/json.git
+        tag: v3.12.0
+        commit: 55f93686c01528224f448c19128836e7df245f72
+  - name: cfitsio
+    buildsystem: autotools
+    cleanup:
+      - "/include"
+      - "/lib/*.a"
+      - "/lib/*.la"
+      - "/lib/pkgconfig"
+    sources:
+      - type: git
+        url: https://github.com/heasarc/cfitsio.git
+        tag: cfitsio-4.8.0
+        commit: 5961dc87aafd12d8a19ff4859f929c534f6f9300
+  - name: glu 
+    buildsystem: meson
+    builddir: true
+    sources:
+      - type: archive
+        url: https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz
+        sha256: bd43fe12f374b1192eb15fe20e45ff456b9bc26ab57f0eee919f96ca0f8a330f
   - name: root
     buildsystem: cmake-ninja
     builddir: true
